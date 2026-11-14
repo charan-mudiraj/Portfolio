@@ -9,7 +9,12 @@ import {
   MapPin,
 } from "lucide-react";
 import { ComponentType, useEffect, useState } from "react";
-import { askAiPrompt, profile, siteUrl } from "../lib/constants";
+import {
+  askAiPrompt,
+  askAiQuestion,
+  profile,
+  siteUrl,
+} from "../lib/constants";
 import {
   chatgptLink,
   claudeLink,
@@ -124,16 +129,20 @@ export function Hero() {
         </ul>
 
         {/* Opens the visitor's own assistant with a prompt about this site
-            (askAiPrompt in constants.ts; plain-text version at /llms.txt). */}
+            (askAiPrompt in constants.ts; plain-text version at /llms.txt).
+            Label wording is Charan's; the hover title shows the exact question. */}
         <div className="mt-2 flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
-          <p className={`text-sm ${mutedText}`}>
-            Short on time? Ask an AI about me:
+          <p id="ask-ai-question" className={`text-sm ${mutedText}`}>
+            <span className="text-zinc-900 dark:text-zinc-100">Why hire me?</span>{" "}
+            Ask your AI
           </p>
           <div className="flex flex-wrap justify-center gap-2">
             <a
               href={chatgptLink(prompt)}
               target="_blank"
               rel="noopener noreferrer"
+              aria-describedby="ask-ai-question"
+              title={`Opens ChatGPT and asks: ${askAiQuestion}`}
               className={outlinePill}
             >
               <OpenAIIcon aria-hidden className="h-4 w-4" />
@@ -143,6 +152,8 @@ export function Hero() {
               href={claudeLink(prompt)}
               target="_blank"
               rel="noopener noreferrer"
+              aria-describedby="ask-ai-question"
+              title={`Opens Claude and asks: ${askAiQuestion}`}
               className={outlinePill}
             >
               <ClaudeIcon aria-hidden className="h-4 w-4" />

@@ -219,6 +219,9 @@ src/firestore.tsx               Firebase init; exports DB (and DBStorage, which 
 **"Ask ChatGPT" / "Ask Claude" and /llms.txt.**
 
 - The header buttons open `https://chatgpt.com/?hints=search&q=…` and `https://claude.ai/new?q=…` (builders in `lib/links.ts`) with `askAiPrompt(origin)` from `constants.ts`.
+- The label next to the buttons is "**Why hire me?** Ask your AI" (Charan's wording, 2026-11-14). He found the full quoted question too long.
+  - `askAiQuestion` ("Why should I hire Charan Mudiraj?") is the first line of the prompt and the hover title ("Opens ChatGPT and asks: …"). Each button also has `aria-describedby` pointing at the label.
+  - Charan tried a picker of four questions on 2026-11-14 and reverted it, because they weren't directly about him. Keep a single question.
 - The prompt is Charan's choice (2026-11-14): "Why should I hire Charan Mudiraj?", answered in under 120 words with three evidence-backed reasons, the role he fits and how to contact him. The visitor is already on the page, so the point is a quick verdict rather than a summary. It points at the site and `/llms.txt`. Always keep "Use only what the portfolio says", so the assistant can't oversell beyond the facts.
 - Both use the domain the visitor is on, so a custom domain works without code changes (Charan asked for this on 2026-11-14):
   - `Hero.tsx` reads `window.location.origin` after mount. The pre-rendered HTML starts with `siteUrl` and swaps once the page loads.

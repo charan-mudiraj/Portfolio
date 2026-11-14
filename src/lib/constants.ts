@@ -20,8 +20,12 @@ export const siteUrl = "https://portfolio-charan-mudirajs-projects.vercel.app";
 // decision-oriented answer ("why should I hire him?") rather than a summary,
 // since the visitor is already on the page. Keep "Use only what the portfolio
 // says" so the assistant can't oversell beyond the facts.
+//
+// askAiQuestion is shown next to the buttons, so visitors see what they're
+// about to ask, and it's the first line of the prompt, so the two can't drift.
+export const askAiQuestion = "Why should I hire Charan Mudiraj?";
 export const askAiPrompt = (origin: string) =>
-  `Why should I hire Charan Mudiraj? Read his portfolio at ${origin} (plain-text version: ${origin}/llms.txt) and answer in under 120 words: three reasons, each backed by specific evidence from it, the kind of role he fits best, and how to contact him. Use only what the portfolio says. I'll ask for details if I need them.`;
+  `${askAiQuestion} Read his portfolio at ${origin} (plain-text version: ${origin}/llms.txt) and answer in under 120 words: three reasons, each backed by specific evidence from it, the kind of role he fits best, and how to contact him. Use only what the portfolio says. I'll ask for details if I need them.`;
 
 // Top-of-page intro. From "About Charan" in CLAUDE.md.
 export const profile: Profile = {
