@@ -16,12 +16,12 @@ import {
 export const siteUrl = "https://portfolio-charan-mudirajs-projects.vercel.app";
 
 // Sent by the "Ask ChatGPT" / "Ask Claude" buttons in the header, with the
-// domain the visitor is on. It points at the page and at /llms.txt (a
-// plain-text version built from this file), and asks the assistant to stick
-// to what the portfolio says. Keep it free of anything that steers the
-// assistant's opinion.
+// domain the visitor is on. Charan's choice (2026-11-14): a short,
+// decision-oriented answer ("why should I hire him?") rather than a summary,
+// since the visitor is already on the page. Keep "Use only what the portfolio
+// says" so the assistant can't oversell beyond the facts.
 export const askAiPrompt = (origin: string) =>
-  `Here is Charan Mudiraj's portfolio: ${origin} (a plain-text version is at ${origin}/llms.txt). Read it and summarise his experience, skills and strengths as an engineer. Use only what the portfolio says, and tell me when something isn't covered. I'll ask follow-up questions after that.`;
+  `Why should I hire Charan Mudiraj? Read his portfolio at ${origin} (plain-text version: ${origin}/llms.txt) and answer in under 120 words: three reasons, each backed by specific evidence from it, the kind of role he fits best, and how to contact him. Use only what the portfolio says. I'll ask for details if I need them.`;
 
 // Top-of-page intro. From "About Charan" in CLAUDE.md.
 export const profile: Profile = {
