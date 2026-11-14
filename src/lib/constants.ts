@@ -8,10 +8,20 @@ import {
   Testimonial,
 } from "./types";
 
-// Used for absolute URLs in link previews (metadataBase in layout.tsx).
+// Fixed address for link previews (metadataBase in layout.tsx), which are
+// baked into the static page. The "Ask AI" buttons and /llms.txt use the
+// domain the visitor is actually on; this is only their fallback.
 // bio.charan-mudiraj.top stopped resolving in Nov 2026; switch back here if
 // the custom domain is renewed.
 export const siteUrl = "https://portfolio-charan-mudirajs-projects.vercel.app";
+
+// Sent by the "Ask ChatGPT" / "Ask Claude" buttons in the header, with the
+// domain the visitor is on. It points at the page and at /llms.txt (a
+// plain-text version built from this file), and asks the assistant to stick
+// to what the portfolio says. Keep it free of anything that steers the
+// assistant's opinion.
+export const askAiPrompt = (origin: string) =>
+  `Here is Charan Mudiraj's portfolio: ${origin} (a plain-text version is at ${origin}/llms.txt). Read it and summarise his experience, skills and strengths as an engineer. Use only what the portfolio says, and tell me when something isn't covered. I'll ask follow-up questions after that.`;
 
 // Top-of-page intro. From "About Charan" in CLAUDE.md.
 export const profile: Profile = {

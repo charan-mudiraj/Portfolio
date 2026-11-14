@@ -66,7 +66,7 @@ Rules for content:
 The home page has:
 
 - a sticky top bar: section links that highlight the section being read (a menu on phones and tablets), the light/dark toggle, and the name, which fades in once the big one scrolls away;
-- a header over a faint grid-and-glow background: "Hello there! I'm" + name, tagline and location; "View resume" and "Download" buttons; and GitHub, LinkedIn, Blog, WhatsApp and Email links;
+- a header over a faint grid-and-glow background: "Hello there! I'm" + name, tagline and location; "View resume" and "Download" buttons; GitHub, LinkedIn, Blog, WhatsApp and Email links; and "Short on time? Ask an AI about me" with "Ask ChatGPT" / "Ask Claude" buttons;
 - an Experience section (GrowMeOrganic and Wuri);
 - "What people I've worked with say": three real Slack messages, one from Rudra Gupta (co-founder, GrowMeOrganic) and two from Akshay Megharaj (co-founder, Wuri);
 - "Problems I've solved": two case studies (React Router dependent loaders, Wuri dashboard read caching), each with a diagram. The first is interactive;
@@ -181,6 +181,8 @@ src/app/layout.tsx              Font (Poppins 300), metadata, theme provider (fo
 src/app/globals.css             Theme variables, .page-glow + .page-backdrop (grid), animations, README styles
 src/app/admin/chat/page.tsx     Placeholder ("My Chat"); there is no admin chat UI yet
 src/app/opengraph-image.tsx     Link-preview image (1200x630, edge runtime)
+src/app/llms.txt/route.ts       /llms.txt: plain-text profile for AI assistants (uses the request's domain; CDN-cached)
+src/lib/llms.ts                 Builds the /llms.txt Markdown from constants.ts
 src/components/PageGlow.tsx     Purple glow at the top; replays its bloom on theme change
 src/components/SiteNav.tsx      Sticky top bar: section links + "you are here" highlight, phone menu, theme toggle
 src/components/ModeToggle.tsx   Light/dark toggle (cross-fades via the View Transitions API)
@@ -213,6 +215,18 @@ src/firestore.tsx               Firebase init; exports DB (and DBStorage, which 
 - "More Details" fetches the repo's README.md from raw.githubusercontent.com, trying `main` first and then `master`. It converts the README with `marked` and rewrites `./` image paths to absolute URLs.
 
 **Header.** `profile` in `src/lib/constants.ts` holds the name, tagline ("Full-stack engineer", from the first line of "About Charan"; it also feeds the page title and the link-preview image), location and links, plus optional `resume`, `whatsapp` and `email` fields. `Hero.tsx` renders it, and each optional button only appears once its field is set. On phones the social links shrink to 44px icon-only buttons so they fit on one row.
+
+**"Ask ChatGPT" / "Ask Claude" and /llms.txt.**
+
+- The header buttons open `https://chatgpt.com/?hints=search&q=…` and `https://claude.ai/new?q=…` (builders in `lib/links.ts`) with `askAiPrompt(origin)` from `constants.ts`.
+- The prompt points the assistant at the site and at `/llms.txt`, and asks it to use only what the portfolio says. Keep it neutral: no wording that steers the assistant's opinion.
+- Both use the domain the visitor is on, so a custom domain works without code changes (Charan asked for this on 2026-11-14):
+  - `Hero.tsx` reads `window.location.origin` after mount. The pre-rendered HTML starts with `siteUrl` and swaps once the page loads.
+  - `app/llms.txt/route.ts` reads the request's `Host` header. `X-Forwarded-Host` is ignored, because clients can set it and it isn't part of the CDN cache key. Anything other than localhost gets `https`, and an invalid host falls back to `siteUrl`. The route is therefore dynamic rather than static, with `s-maxage=3600`.
+- `buildLlmsTxt(origin)` in `lib/llms.ts` builds the text from the same data as the page (profile, experience, testimonials, case studies, skills, writing, projects), so it can't drift. Keep it factual, with no instructions aimed at AI models.
+- Link previews (`metadataBase`) still use the fixed `siteUrl`. They're baked into the static page, and following the request's domain would make every page view server-rendered. Update `siteUrl` if a custom domain becomes the main one.
+- Project stacks in `/llms.txt` and in the project cards' "About" tooltips use `skillShortTitle()`, e.g. "Firebase" rather than the skills row's "Firebase (Firestore, Cloud Functions)", so a single project doesn't claim everything Charan used overall.
+- Whether the assistant can actually read the page depends on its web access. If the visitor has browsing turned off it can't, and the prompt asks it to say what isn't covered.
 
 **Testimonials.**
 

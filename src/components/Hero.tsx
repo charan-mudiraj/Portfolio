@@ -1,3 +1,4 @@
+"use client";
 import {
   BookOpen,
   Download,
@@ -7,11 +8,16 @@ import {
   Mail,
   MapPin,
 } from "lucide-react";
-import { ComponentType } from "react";
-import { profile } from "../lib/constants";
-import { emailLink, whatsappLink } from "../lib/links";
+import { ComponentType, useEffect, useState } from "react";
+import { askAiPrompt, profile, siteUrl } from "../lib/constants";
+import {
+  chatgptLink,
+  claudeLink,
+  emailLink,
+  whatsappLink,
+} from "../lib/links";
 import { ProfileLink } from "../lib/types";
-import { IconProps, WhatsAppGlyph } from "./icons";
+import { ClaudeIcon, IconProps, OpenAIIcon, WhatsAppGlyph } from "./icons";
 import { iconPill, mutedText, outlinePill, solidPill } from "./styles";
 
 const linkIcons: Record<ProfileLink["kind"], ComponentType<IconProps>> = {
@@ -22,7 +28,17 @@ const linkIcons: Record<ProfileLink["kind"], ComponentType<IconProps>> = {
   email: Mail,
 };
 
+// The domain the visitor is on (so the "Ask AI" prompt follows a custom
+// domain without code changes). The page is pre-rendered without a request,
+// so the first render uses siteUrl and swaps after mount.
+function useSiteOrigin() {
+  const [origin, setOrigin] = useState(siteUrl);
+  useEffect(() => setOrigin(window.location.origin), []);
+  return origin;
+}
+
 export function Hero() {
+  const prompt = askAiPrompt(useSiteOrigin());
   const links: ProfileLink[] = [...profile.links];
   if (profile.whatsapp) {
     links.push({
@@ -106,6 +122,34 @@ export function Hero() {
             );
           })}
         </ul>
+
+        {/* Opens the visitor's own assistant with a prompt about this site
+            (askAiPrompt in constants.ts; plain-text version at /llms.txt). */}
+        <div className="mt-2 flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
+          <p className={`text-sm ${mutedText}`}>
+            Short on time? Ask an AI about me:
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            <a
+              href={chatgptLink(prompt)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={outlinePill}
+            >
+              <OpenAIIcon aria-hidden className="h-4 w-4" />
+              Ask ChatGPT
+            </a>
+            <a
+              href={claudeLink(prompt)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={outlinePill}
+            >
+              <ClaudeIcon aria-hidden className="h-4 w-4" />
+              Ask Claude
+            </a>
+          </div>
+        </div>
       </div>
     </header>
   );

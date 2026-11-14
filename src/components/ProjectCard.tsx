@@ -5,7 +5,7 @@ import { Download, Github, Zap } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import YouTube, { YouTubeEvent, YouTubePlayer } from "react-youtube";
 import { Project } from "../lib/types";
-import { getProjectContent, skillIconSrc } from "../lib/utils";
+import { getProjectContent, skillIconSrc, skillShortTitle } from "../lib/utils";
 import { card } from "./styles";
 import {
   Dialog,
@@ -289,10 +289,15 @@ export default function ProjectCard({ project }: { project: Project }) {
             />
             <div className="flex flex-wrap justify-center gap-3">
               {project.stack.map((skill) => (
-                <Tooltip title={skill.title} arrow placement="bottom" key={skill.code}>
+                <Tooltip
+                  title={skillShortTitle(skill)}
+                  arrow
+                  placement="bottom"
+                  key={skill.code}
+                >
                   <img
                     src={skillIconSrc(skill)}
-                    alt={skill.title}
+                    alt={skillShortTitle(skill)}
                     className="relative bottom-0 mb-2 h-8 opacity-90 dark:opacity-80"
                   />
                 </Tooltip>

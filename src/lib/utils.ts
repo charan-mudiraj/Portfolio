@@ -13,6 +13,12 @@ export function skillIconSrc(skill: Skill) {
   return skill.src ?? `https://skillicons.dev/icons?i=${skill.code}`;
 }
 
+// "Firebase (Firestore, Cloud Functions)" -> "Firebase". The skills row lists
+// everything Charan used overall; a single project shouldn't claim all of it.
+export function skillShortTitle(skill: Skill) {
+  return skill.title.replace(/\s*\(.*\)$/, "");
+}
+
 export const cropPhoto = (imageUrl: string) => {
   return new Promise((resolve, reject) => {
     const img = new Image();
