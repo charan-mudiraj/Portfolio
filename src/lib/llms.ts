@@ -37,6 +37,7 @@ export function buildLlmsTxt(origin: string): string {
   if (profile.resume) add(`- Resume (PDF): ${origin}${profile.resume.href}`);
   for (const link of profile.links) add(`- ${link.label}: ${link.href}`);
   if (profile.email) add(`- Email: ${profile.email.address}`);
+  if (profile.phone) add(`- Phone: ${profile.phone}`);
   if (profile.whatsapp) add(`- WhatsApp: +${profile.whatsapp.number}`);
   add("");
 

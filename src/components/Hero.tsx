@@ -7,6 +7,7 @@ import {
   Linkedin,
   Mail,
   MapPin,
+  Phone,
 } from "lucide-react";
 import { ComponentType, useEffect, useState } from "react";
 import {
@@ -30,6 +31,7 @@ const linkIcons: Record<ProfileLink["kind"], ComponentType<IconProps>> = {
   linkedin: Linkedin,
   blog: BookOpen,
   whatsapp: WhatsAppGlyph,
+  phone: Phone,
   email: Mail,
 };
 
@@ -51,6 +53,11 @@ export function Hero() {
       label: "WhatsApp",
       href: whatsappLink(profile.whatsapp),
     });
+  }
+  if (profile.phone) {
+    // One tap on a phone opens the dialler; on a computer it depends on
+    // what's set up to handle calls (e.g. FaceTime, Phone Link, Teams).
+    links.push({ kind: "phone", label: "Call", href: `tel:${profile.phone}` });
   }
   if (profile.email) {
     links.push({ kind: "email", label: "Email", href: emailLink(profile.email) });
@@ -109,7 +116,8 @@ export function Hero() {
         <ul className="flex flex-wrap justify-center gap-3">
           {links.map((link) => {
             const Icon = linkIcons[link.kind];
-            const opensNewTab = link.kind !== "email";
+            // mailto: and tel: hand off to an app, so no new tab for those
+            const opensNewTab = link.kind !== "email" && link.kind !== "phone";
             return (
               <li key={link.href}>
                 <a

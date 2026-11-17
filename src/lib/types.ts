@@ -17,7 +17,7 @@ export interface Project {
   stack: Skill[];
 }
 export interface ProfileLink {
-  kind: "github" | "linkedin" | "blog" | "whatsapp" | "email"; // picks the icon
+  kind: "github" | "linkedin" | "blog" | "whatsapp" | "phone" | "email"; // picks the icon
   label: string;
   href: string;
 }
@@ -32,6 +32,7 @@ export interface Profile {
     href: string; // a file in public/, e.g. "/Charan-Mudiraj-Resume.pdf"
     fileName: string; // name the browser saves it as
   };
+  phone?: string; // international format, e.g. "+917993292606"; "Call" button (tel: link)
   whatsapp?: {
     number: string; // country code + number, digits only, e.g. "91XXXXXXXXXX"
     message: string; // pre-filled chat text; the visitor can edit it before sending

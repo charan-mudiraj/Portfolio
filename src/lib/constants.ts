@@ -65,6 +65,9 @@ export const profile: Profile = {
     address: "r.charan.m.gm@gmail.com",
     subject: "Reaching out from your portfolio",
   },
+  // "Call" button in the header (Charan asked for it 2026-11-17). Same number
+  // as WhatsApp.
+  phone: "+917993292606",
 };
 
 // Real messages from Slack, supplied by Charan as screenshots on 2026-11-10.

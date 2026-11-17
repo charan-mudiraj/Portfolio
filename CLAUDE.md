@@ -52,6 +52,7 @@ Links:
 - LinkedIn: linkedin.com/in/charan-mudiraj-868086230
 - Blog: code-with-charan.hashnode.dev, with posts on the React Router fix and on building the Chat App.
 - WhatsApp: +91 79932 92606, linked as `wa.me/917993292606`.
+- Phone: the same number, as a "Call" button (`tel:+917993292606`) in the header. Charan asked for it on 2026-11-17.
 - Email: r.charan.m.gm@gmail.com (from the resume; Charan asked for an "Email me" button on 2026-11-10).
 - Resume: `public/Charan_Mudiraj_Resume.pdf`. Charan supplies it. Its dates match "Experience" above, but it still titles the current role "Frontend Developer" (see the exception above).
 
@@ -66,7 +67,7 @@ Rules for content:
 The home page has:
 
 - a sticky top bar: section links that highlight the section being read (a menu on phones and tablets), the light/dark toggle, and the name, which fades in once the big one scrolls away;
-- a header over a faint grid-and-glow background: "Hello there! I'm" + name, tagline and location; "View resume" and "Download" buttons; GitHub, LinkedIn, Blog, WhatsApp and Email links; and "Short on time? Ask an AI about me" with "Ask ChatGPT" / "Ask Claude" buttons;
+- a header over a faint grid-and-glow background: "Hello there! I'm" + name, tagline and location; "View resume" and "Download" buttons; GitHub, LinkedIn, Blog, WhatsApp, Call and Email links; and "Why hire me? Ask your AI" with "Ask ChatGPT" / "Ask Claude" buttons;
 - an Experience section (GrowMeOrganic and Wuri);
 - "What people I've worked with say": three real Slack messages, one from Rudra Gupta (co-founder, GrowMeOrganic) and two from Akshay Megharaj (co-founder, Wuri);
 - "Problems I've solved": two case studies (React Router dependent loaders, Wuri dashboard read caching), each with a diagram. The first is interactive;
@@ -214,7 +215,7 @@ src/firestore.tsx               Firebase init; exports DB (and DBStorage, which 
 - Only the first `INITIAL_PROJECT_COUNT` (3) projects render until "View more" is clicked. The limit applies after the skill filter, so the button only shows when more than 3 projects match. "Show fewer" jumps back to the Projects heading if it's above the screen. Hidden cards aren't mounted, so their YouTube players don't load until needed.
 - "More Details" fetches the repo's README.md from raw.githubusercontent.com, trying `main` first and then `master`. It converts the README with `marked` and rewrites `./` image paths to absolute URLs.
 
-**Header.** `profile` in `src/lib/constants.ts` holds the name, tagline ("Full-stack engineer", from the first line of "About Charan"; it also feeds the page title and the link-preview image), location and links, plus optional `resume`, `whatsapp` and `email` fields. `Hero.tsx` renders it, and each optional button only appears once its field is set. On phones the social links shrink to 44px icon-only buttons so they fit on one row.
+**Header.** `profile` in `src/lib/constants.ts` holds the name, tagline ("Full-stack engineer", from the first line of "About Charan"; it also feeds the page title and the link-preview image), location and links, plus optional `resume`, `whatsapp`, `phone` and `email` fields. `phone` becomes a `tel:` "Call" link, which, like email, opens in the same tab. `Hero.tsx` renders it, and each optional button only appears once its field is set. On phones the social links shrink to 44px icon-only buttons so they fit on one row. On 2026-11-17 Charan tried icon-only links on desktop too and reverted it; he prefers the labelled buttons.
 
 **"Ask ChatGPT" / "Ask Claude" and /llms.txt.**
 
