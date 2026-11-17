@@ -50,7 +50,8 @@ Links:
 
 - GitHub: github.com/Charan-Mudiraj
 - LinkedIn: linkedin.com/in/charan-mudiraj-868086230
-- Blog: code-with-charan.hashnode.dev, with posts on the React Router fix and on building the Chat App.
+- X: x.com/_charan_mudiraj (added 2026-11-17, in the header and "Get in touch").
+- Blog: code-with-charan.hashnode.dev, with posts on the React Router fix and on building the Chat App. On 2026-11-17 Charan swapped the header's Blog link for X; the posts are still linked from "Writing".
 - WhatsApp: +91 79932 92606, linked as `wa.me/917993292606`.
 - Phone: the same number, as a "Call" button (`tel:+917993292606`) in the header. Charan asked for it on 2026-11-17.
 - Email: r.charan.m.gm@gmail.com (from the resume; Charan asked for an "Email me" button on 2026-11-10).
@@ -67,14 +68,14 @@ Rules for content:
 The home page has:
 
 - a sticky top bar: section links that highlight the section being read (a menu on phones and tablets), the light/dark toggle, and the name, which fades in once the big one scrolls away;
-- a header over a faint grid-and-glow background: "Hello there! I'm" + name, tagline and location; "View resume" and "Download" buttons; GitHub, LinkedIn, Blog, WhatsApp, Call and Email links; and "Why hire me? Ask your AI" with "Ask ChatGPT" / "Ask Claude" buttons;
+- a header over a faint grid-and-glow background: "Hello there! I'm" + name, tagline and location; "View resume" and "Download" buttons; GitHub, LinkedIn, X, WhatsApp, Call and Email links; and "Why hire me? Ask your AI" with "Ask ChatGPT" / "Ask Claude" buttons;
 - an Experience section (GrowMeOrganic and Wuri);
 - "What people I've worked with say": three real Slack messages, one from Rudra Gupta (co-founder, GrowMeOrganic) and two from Akshay Megharaj (co-founder, Wuri);
 - "Problems I've solved": two case studies (React Router dependent loaders, Wuri dashboard read caching), each with a diagram. The first is interactive;
 - 36 skill icons (the resume's skills, plus Lottie, Celery and Stripe from GrowMeOrganic, plus the older ones), each of which filters the project grid;
 - 11 project cards. The first 3 show, and a "View more" button reveals the rest;
 - "Writing": cards for the two Hashnode posts;
-- "Get in touch": email (with a copy button), WhatsApp and LinkedIn;
+- "Get in touch": email (with a copy button), WhatsApp, Call, LinkedIn and X;
 - a footer: © year and "Back to top". There's no link to the repo; Charan removed it on 2026-11-10.
 
 The theme follows the browser/OS setting until the visitor picks one, and that choice is saved in localStorage under `theme`. Cards fade in on scroll, in-page links scroll smoothly, there's a "Skip to content" link for keyboard users, and the site has link-preview metadata and Vercel Web Analytics.
@@ -192,9 +193,9 @@ src/components/Experience.tsx   Experience section (company cards with a role ti
 src/components/Testimonials.tsx "What people I've worked with say" (hides placeholders in production)
 src/components/CaseStudies.tsx  "Problems I've solved" + their diagrams (interactive loader timeline)
 src/components/Writing.tsx      Blog post cards
-src/components/Contact.tsx      "Get in touch" (email + copy, WhatsApp, LinkedIn)
+src/components/Contact.tsx      "Get in touch" (email + copy, WhatsApp, Call, LinkedIn, X)
 src/components/styles.ts        Shared class strings (card, pills, muted text)
-src/components/icons.tsx        WhatsApp icon wrapper (MUI icon sized like lucide ones)
+src/components/icons.tsx        Brand icons: WhatsApp (MUI icon sized like lucide ones); X, OpenAI, Claude (Simple Icons SVGs)
 src/lib/links.ts                wa.me and mailto: link builders
 src/components/ProjectCard.tsx  Preview/About tabs, thumbnail fallback, lazy hover video preview, "More details" dialog
 src/components/Chat.tsx         Visitor chat widget (hidden; not imported anywhere)

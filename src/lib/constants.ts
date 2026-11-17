@@ -43,10 +43,12 @@ export const profile: Profile = {
       label: "LinkedIn",
       href: "https://www.linkedin.com/in/charan-mudiraj-868086230",
     },
+    // Replaced the Blog link on 2026-11-17 (Charan's call); the posts are
+    // still linked from the Writing section.
     {
-      kind: "blog",
-      label: "Blog",
-      href: "https://code-with-charan.hashnode.dev",
+      kind: "x",
+      label: "X",
+      href: "https://x.com/_charan_mudiraj",
     },
   ],
   // To update the resume, replace public/Charan_Mudiraj_Resume.pdf and keep

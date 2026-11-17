@@ -1,14 +1,15 @@
 "use client";
-import { Check, Copy, Linkedin, Mail } from "lucide-react";
+import { Check, Copy, Linkedin, Mail, Phone } from "lucide-react";
 import { useState } from "react";
 import { profile } from "../lib/constants";
 import { emailLink, whatsappLink } from "../lib/links";
-import { WhatsAppGlyph } from "./icons";
+import { WhatsAppGlyph, XIcon } from "./icons";
 import { card, mutedText, outlinePill, solidPill } from "./styles";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
   const linkedin = profile.links.find((l) => l.kind === "linkedin");
+  const x = profile.links.find((l) => l.kind === "x");
   const email = profile.email;
 
   // mailto: does nothing on computers without a mail app set up, so offer
@@ -68,6 +69,13 @@ export function Contact() {
               WhatsApp
             </a>
           )}
+          {profile.phone && (
+            // tel: hands off to the dialler, so no new tab
+            <a href={`tel:${profile.phone}`} className={outlinePill}>
+              <Phone aria-hidden className="h-4 w-4" />
+              Call
+            </a>
+          )}
           {linkedin && (
             <a
               href={linkedin.href}
@@ -77,6 +85,16 @@ export function Contact() {
             >
               <Linkedin aria-hidden className="h-4 w-4" />
               LinkedIn
+            </a>
+          )}
+          {x && (
+            <a
+              href={x.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={outlinePill}
+            >
+              <XIcon aria-hidden className="h-4 w-4" />X
             </a>
           )}
         </div>

@@ -1,6 +1,5 @@
 "use client";
 import {
-  BookOpen,
   Download,
   FileText,
   Github,
@@ -23,13 +22,19 @@ import {
   whatsappLink,
 } from "../lib/links";
 import { ProfileLink } from "../lib/types";
-import { ClaudeIcon, IconProps, OpenAIIcon, WhatsAppGlyph } from "./icons";
+import {
+  ClaudeIcon,
+  IconProps,
+  OpenAIIcon,
+  WhatsAppGlyph,
+  XIcon,
+} from "./icons";
 import { iconPill, mutedText, outlinePill, solidPill } from "./styles";
 
 const linkIcons: Record<ProfileLink["kind"], ComponentType<IconProps>> = {
   github: Github,
   linkedin: Linkedin,
-  blog: BookOpen,
+  x: XIcon,
   whatsapp: WhatsAppGlyph,
   phone: Phone,
   email: Mail,

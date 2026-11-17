@@ -30,6 +30,23 @@ export function OpenAIIcon({ className, ...rest }: IconProps) {
   );
 }
 
+// X (Twitter) logo (Simple Icons v13.21.0, CC0). Takes the text colour. The
+// glyph fills its whole box, so the viewBox adds a little padding to match the
+// visual size of the lucide icons next to it.
+export function XIcon({ className, ...rest }: IconProps) {
+  return (
+    <svg
+      viewBox="-2 -2 28 28"
+      fill="currentColor"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      {...rest}
+    >
+      <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+    </svg>
+  );
+}
+
 // Claude logo (Simple Icons v13.21.0, CC0) in its brand colour.
 export function ClaudeIcon({ className, ...rest }: IconProps) {
   return (
