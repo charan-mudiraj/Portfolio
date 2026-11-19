@@ -11,9 +11,9 @@ import {
 // Fixed address for link previews (metadataBase in layout.tsx), which are
 // baked into the static page. The "Ask AI" buttons and /llms.txt use the
 // domain the visitor is actually on; this is only their fallback.
-// bio.charan-mudiraj.top stopped resolving in Nov 2026; switch back here if
-// the custom domain is renewed.
-export const siteUrl = "https://portfolio-charan-mudirajs-projects.vercel.app";
+// Custom domain since 2026-11-19 (the older bio.charan-mudiraj.top stopped
+// resolving). The vercel.app address still serves the site too.
+export const siteUrl = "https://bio.charanmudiraj.top";
 
 // Sent by the "Ask ChatGPT" / "Ask Claude" buttons in the header, with the
 // domain the visitor is on. Charan's choice (2026-11-14): a short,

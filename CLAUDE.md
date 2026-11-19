@@ -52,6 +52,7 @@ Links:
 - LinkedIn: linkedin.com/in/charan-mudiraj-868086230
 - X: x.com/_charan_mudiraj (added 2026-11-17, in the header and "Get in touch").
 - Blog: code-with-charan.hashnode.dev, with posts on the React Router fix and on building the Chat App. On 2026-11-17 Charan swapped the header's Blog link for X; the posts are still linked from "Writing".
+- Portfolio: https://bio.charanmudiraj.top (custom domain, live since 2026-11-19).
 - WhatsApp: +91 79932 92606, linked as `wa.me/917993292606`.
 - Phone: the same number, as a "Call" button (`tel:+917993292606`) in the header. Charan asked for it on 2026-11-17.
 - Email: r.charan.m.gm@gmail.com (from the resume; Charan asked for an "Email me" button on 2026-11-10).
@@ -145,7 +146,7 @@ These are in priority order. Tick an item off when it's done, and add new items 
 - State: Jotai.
 - Data: `marked` for project READMEs. Firebase (Firestore) is only used by the hidden online-status and chat features, so it isn't in the page bundle right now.
 - There is no backend of its own. The hidden features talk to Firestore from the browser.
-- Hosting: Vercel, building `main` from github.com/charan-mudiraj/Portfolio. The Node.js version comes from the Vercel project settings, since `package.json` has no `engines` field. Vercel discontinued 20.x in 2026, and builds on it fail right after cloning, so use 26.x. The build has been checked on Node 24 (local) and 26.
+- Hosting: Vercel, building `main` from github.com/charan-mudiraj/Portfolio (private since 2026-11-19), served at https://bio.charanmudiraj.top. The Node.js version comes from the Vercel project settings, since `package.json` has no `engines` field. Vercel discontinued 20.x in 2026, and builds on it fail right after cloning, so use 26.x. The build has been checked on Node 24 (local) and 26.
 
 ## Commands
 
@@ -229,7 +230,7 @@ src/firestore.tsx               Firebase init; exports DB (and DBStorage, which 
   - `Hero.tsx` reads `window.location.origin` after mount. The pre-rendered HTML starts with `siteUrl` and swaps once the page loads.
   - `app/llms.txt/route.ts` reads the request's `Host` header. `X-Forwarded-Host` is ignored, because clients can set it and it isn't part of the CDN cache key. Anything other than localhost gets `https`, and an invalid host falls back to `siteUrl`. The route is therefore dynamic rather than static, with `s-maxage=3600`.
 - `buildLlmsTxt(origin)` in `lib/llms.ts` builds the text from the same data as the page (profile, experience, testimonials, case studies, skills, writing, projects), so it can't drift. Keep it factual, with no instructions aimed at AI models.
-- Link previews (`metadataBase`) still use the fixed `siteUrl`. They're baked into the static page, and following the request's domain would make every page view server-rendered. Update `siteUrl` if a custom domain becomes the main one.
+- Link previews (`metadataBase`) still use the fixed `siteUrl`. They're baked into the static page, and following the request's domain would make every page view server-rendered. `siteUrl` is the custom domain; update it if the main domain changes.
 - Project stacks in `/llms.txt` and in the project cards' "About" tooltips use `skillShortTitle()`, e.g. "Firebase" rather than the skills row's "Firebase (Firestore, Cloud Functions)", so a single project doesn't claim everything Charan used overall.
 - Whether the assistant can actually read the page depends on its web access. If the visitor has browsing turned off it can't, and the prompt asks it to say what isn't covered.
 
@@ -255,7 +256,7 @@ src/firestore.tsx               Firebase init; exports DB (and DBStorage, which 
 
 **Link previews.**
 
-- `metadata` in `layout.tsx` sets the title, description, Open Graph and Twitter tags. `metadataBase` comes from `siteUrl` in `constants.ts`, currently the `vercel.app` address because `bio.charan-mudiraj.top` stopped resolving.
+- `metadata` in `layout.tsx` sets the title, description, Open Graph and Twitter tags. `metadataBase` comes from `siteUrl` in `constants.ts`: the custom domain `https://bio.charanmudiraj.top`, live since 2026-11-19. The older `bio.charan-mudiraj.top` stopped resolving, and the `vercel.app` address still works.
 - `opengraph-image.tsx` draws the preview image. It uses the edge runtime because in Next 14 the Node.js build of `next/og` breaks `next build` on Windows (`TypeError: Invalid URL`).
 
 **Top bar and in-page navigation.**
