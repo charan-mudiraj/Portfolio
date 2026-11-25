@@ -12,7 +12,7 @@ Experience. The dates match the offer and experience letters, so use them exactl
 
 - **GrowMeOrganic**
   - Full Stack Engineer, full-time, Sep 2025 – present. Has also worked on the Django backend since Jan 2026.
-    - The offer letter and the resume say "Frontend Developer". On 2026-11-11 Charan chose to show "Full Stack Engineer" on the site, after being told that background checks compare titles against the letters and that the linked resume says otherwise. Don't change it back without asking him.
+    - The offer letter says "Frontend Developer" (the resume did too until 2026-11-25). On 2026-11-11 Charan chose to show "Full Stack Engineer" on the site, after being told that background checks compare titles against the letters and that the linked resume says otherwise. Don't change it back without asking him.
   - Frontend Developer Intern, Sep 2024 – Aug 2025.
   - Tech used (Charan, 2026-11-11): React, React Router, Astro.js, Lottie, Django, Celery, REST APIs, PostgreSQL, Stripe, Docker, AWS S3, Claude Code. No Python chip; Charan said Django is enough.
   - Work done there:
@@ -49,14 +49,14 @@ These match the "Technical Skills" section of the resume (`public/Charan_Mudiraj
 Links:
 
 - GitHub: github.com/Charan-Mudiraj
-- LinkedIn: linkedin.com/in/charan-mudiraj-868086230
+- LinkedIn: linkedin.com/in/charan-mudiraj (changed 2026-11-26; the old `charan-mudiraj-868086230` URL no longer works).
 - X: x.com/_charan_mudiraj (added 2026-11-17, in the header and "Get in touch").
 - Blog: code-with-charan.hashnode.dev, with posts on the React Router fix and on building the Chat App. On 2026-11-17 Charan swapped the header's Blog link for X; the posts are still linked from "Writing".
 - Portfolio: https://bio.charanmudiraj.top (custom domain, live since 2026-11-19).
 - WhatsApp: +91 79932 92606, linked as `wa.me/917993292606`.
 - Phone: the same number, as a "Call" button (`tel:+917993292606`) in the header. Charan asked for it on 2026-11-17.
 - Email: r.charan.m.gm@gmail.com (from the resume; Charan asked for an "Email me" button on 2026-11-10).
-- Resume: `public/Charan_Mudiraj_Resume.pdf`. Charan supplies it. Its dates match "Experience" above, but it still titles the current role "Frontend Developer" (see the exception above).
+- Resume: `public/Charan_Mudiraj_Resume.pdf`. Charan supplies it. Its dates match "Experience" above. Since the 2026-11-25 update it also titles the current role "Full Stack Engineer", like the site; only the offer letter still says "Frontend Developer" (see the exception above).
 
 Rules for content:
 

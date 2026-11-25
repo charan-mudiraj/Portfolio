@@ -41,7 +41,7 @@ export const profile: Profile = {
     {
       kind: "linkedin",
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/charan-mudiraj-868086230",
+      href: "https://www.linkedin.com/in/charan-mudiraj/",
     },
     // Replaced the Blog link on 2026-11-17 (Charan's call); the posts are
     // still linked from the Writing section.
