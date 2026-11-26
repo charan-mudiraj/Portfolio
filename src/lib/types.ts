@@ -17,7 +17,7 @@ export interface Project {
   stack: Skill[];
 }
 export interface ProfileLink {
-  kind: "github" | "linkedin" | "x" | "whatsapp" | "phone" | "email"; // picks the icon
+  kind: "github" | "linkedin" | "leetcode" | "x" | "whatsapp" | "phone" | "email"; // picks the icon
   label: string;
   href: string;
 }

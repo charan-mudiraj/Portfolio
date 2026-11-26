@@ -43,6 +43,13 @@ export const profile: Profile = {
       label: "LinkedIn",
       href: "https://www.linkedin.com/in/charan-mudiraj/",
     },
+    // Added 2026-11-26. Link only, no solved count: the profile shows it
+    // live, and a number here would go stale.
+    {
+      kind: "leetcode",
+      label: "LeetCode",
+      href: "https://leetcode.com/u/charan-mudiraj/",
+    },
     // Replaced the Blog link on 2026-11-17 (Charan's call); the posts are
     // still linked from the Writing section.
     {

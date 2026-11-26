@@ -17,6 +17,8 @@ const solidColors =
 
 export const solidPill = `${pillBase} ${solidColors} px-3 py-2 sm:px-4`;
 export const outlinePill = `${pillBase} ${outlineColors} px-3 py-2 sm:px-4`;
-// 44px icon-only circle on phones (so a row of them fits), labelled pill
-// from `sm` up. Pair the label with `sr-only sm:not-sr-only`.
-export const iconPill = `${pillBase} ${outlineColors} h-11 w-11 sm:h-auto sm:w-auto sm:px-4 sm:py-2`;
+// 40px icon-only circle on phones, labelled pill from `sm` up. Pair the label
+// with `sr-only sm:not-sr-only`. Seven of them with the header's 6px phone gap
+// take 316px, which fits one row at 360px (328px inside the page padding);
+// 44px circles would wrap.
+export const iconPill = `${pillBase} ${outlineColors} h-10 w-10 sm:h-auto sm:w-auto sm:px-4 sm:py-2`;

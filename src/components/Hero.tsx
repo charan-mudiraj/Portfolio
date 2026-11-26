@@ -25,6 +25,7 @@ import { ProfileLink } from "../lib/types";
 import {
   ClaudeIcon,
   IconProps,
+  LeetCodeIcon,
   OpenAIIcon,
   WhatsAppGlyph,
   XIcon,
@@ -34,6 +35,7 @@ import { iconPill, mutedText, outlinePill, solidPill } from "./styles";
 const linkIcons: Record<ProfileLink["kind"], ComponentType<IconProps>> = {
   github: Github,
   linkedin: Linkedin,
+  leetcode: LeetCodeIcon,
   x: XIcon,
   whatsapp: WhatsAppGlyph,
   phone: Phone,
@@ -118,7 +120,10 @@ export function Hero() {
           </div>
         )}
 
-        <ul className="flex flex-wrap justify-center gap-3">
+        {/* Phones: one row of icons. Tablets: the labelled pills (~790px for
+            all seven) can't fit on one row, so the width cap splits them 4 + 3
+            instead of leaving Email alone on a second row. lg and up: one row. */}
+        <ul className="flex flex-wrap justify-center gap-1.5 sm:max-w-xl sm:gap-3 lg:max-w-none">
           {links.map((link) => {
             const Icon = linkIcons[link.kind];
             // mailto: and tel: hand off to an app, so no new tab for those

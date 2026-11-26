@@ -51,6 +51,7 @@ Links:
 - GitHub: github.com/Charan-Mudiraj
 - LinkedIn: linkedin.com/in/charan-mudiraj (changed 2026-11-26; the old `charan-mudiraj-868086230` URL no longer works).
 - X: x.com/_charan_mudiraj (added 2026-11-17, in the header and "Get in touch").
+- LeetCode: leetcode.com/u/charan-mudiraj (added 2026-11-26, header only). Charan solves problems regularly; he had 95 solved on 2026-11-26. The site shows the link without the count, because the profile shows it live and a number on the site would go stale.
 - Blog: code-with-charan.hashnode.dev, with posts on the React Router fix and on building the Chat App. On 2026-11-17 Charan swapped the header's Blog link for X; the posts are still linked from "Writing".
 - Portfolio: https://bio.charanmudiraj.top (custom domain, live since 2026-11-19).
 - WhatsApp: +91 79932 92606, linked as `wa.me/917993292606`.
@@ -69,7 +70,7 @@ Rules for content:
 The home page has:
 
 - a sticky top bar: section links that highlight the section being read (a menu on phones and tablets), the light/dark toggle, and the name, which fades in once the big one scrolls away;
-- a header over a faint grid-and-glow background: "Hello there! I'm" + name, tagline and location; "View resume" and "Download" buttons; GitHub, LinkedIn, X, WhatsApp, Call and Email links; and "Why hire me? Ask your AI" with "Ask ChatGPT" / "Ask Claude" buttons;
+- a header over a faint grid-and-glow background: "Hello there! I'm" + name, tagline and location; "View resume" and "Download" buttons; GitHub, LinkedIn, LeetCode, X, WhatsApp, Call and Email links; and "Why hire me? Ask your AI" with "Ask ChatGPT" / "Ask Claude" buttons;
 - an Experience section (GrowMeOrganic and Wuri);
 - "What people I've worked with say": three real Slack messages, one from Rudra Gupta (co-founder, GrowMeOrganic) and two from Akshay Megharaj (co-founder, Wuri);
 - "Problems I've solved": two case studies (React Router dependent loaders, Wuri dashboard read caching), each with a diagram. The first is interactive;
@@ -146,7 +147,7 @@ These are in priority order. Tick an item off when it's done, and add new items 
 - State: Jotai.
 - Data: `marked` for project READMEs. Firebase (Firestore) is only used by the hidden online-status and chat features, so it isn't in the page bundle right now.
 - There is no backend of its own. The hidden features talk to Firestore from the browser.
-- Hosting: Vercel, building `main` from github.com/charan-mudiraj/Portfolio (private since 2026-11-19), served at https://bio.charanmudiraj.top. The Node.js version comes from the Vercel project settings, since `package.json` has no `engines` field. Vercel discontinued 20.x in 2026, and builds on it fail right after cloning, so use 26.x. The build has been checked on Node 24 (local) and 26.
+- Hosting: Vercel, building `main` from github.com/charan-mudiraj/Portfolio (private 2026-11-19 to 2026-11-26, public again since), served at https://bio.charanmudiraj.top. The Node.js version comes from the Vercel project settings, since `package.json` has no `engines` field. Vercel discontinued 20.x in 2026, and builds on it fail right after cloning, so use 26.x. The build has been checked on Node 24 (local) and 26.
 
 ## Commands
 
@@ -217,7 +218,7 @@ src/firestore.tsx               Firebase init; exports DB (and DBStorage, which 
 - Only the first `INITIAL_PROJECT_COUNT` (3) projects render until "View more" is clicked. The limit applies after the skill filter, so the button only shows when more than 3 projects match. "Show fewer" jumps back to the Projects heading if it's above the screen. Hidden cards aren't mounted, so their YouTube players don't load until needed.
 - "More Details" fetches the repo's README.md from raw.githubusercontent.com, trying `main` first and then `master`. It converts the README with `marked` and rewrites `./` image paths to absolute URLs.
 
-**Header.** `profile` in `src/lib/constants.ts` holds the name, tagline ("Full-stack engineer", from the first line of "About Charan"; it also feeds the page title and the link-preview image), location and links, plus optional `resume`, `whatsapp`, `phone` and `email` fields. `phone` becomes a `tel:` "Call" link, which, like email, opens in the same tab. `Hero.tsx` renders it, and each optional button only appears once its field is set. On phones the social links shrink to 44px icon-only buttons so they fit on one row. On 2026-11-17 Charan tried icon-only links on desktop too and reverted it; he prefers the labelled buttons.
+**Header.** `profile` in `src/lib/constants.ts` holds the name, tagline ("Full-stack engineer", from the first line of "About Charan"; it also feeds the page title and the link-preview image), location and links, plus optional `resume`, `whatsapp`, `phone` and `email` fields. `phone` becomes a `tel:` "Call" link, which, like email, opens in the same tab. `Hero.tsx` renders it, and each optional button only appears once its field is set. On phones the social links shrink to 40px icon-only buttons, so all seven fit on one row at 360px (44px ones would wrap). On tablets the labelled pills need about 790px, so `sm:max-w-xl` on the list splits them 4 + 3 instead of leaving Email alone on a second row; from `lg` up they fit on one row. Recheck these widths if a link is added or removed. On 2026-11-17 Charan tried icon-only links on desktop too and reverted it; he prefers the labelled buttons.
 
 **"Ask ChatGPT" / "Ask Claude" and /llms.txt.**
 
