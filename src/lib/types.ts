@@ -30,7 +30,6 @@ export interface Profile {
   // Optional: each button stays hidden until its field is filled in.
   resume?: {
     href: string; // a file in public/, e.g. "/Charan-Mudiraj-Resume.pdf"
-    fileName: string; // name the browser saves it as
   };
   phone?: string; // international format, e.g. "+917993292606"; "Call" button (tel: link)
   whatsapp?: {

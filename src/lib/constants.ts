@@ -62,7 +62,6 @@ export const profile: Profile = {
   // the same file name.
   resume: {
     href: "/Charan_Mudiraj_Resume.pdf",
-    fileName: "Charan_Mudiraj_Resume.pdf",
   },
   // Country code + number, digits only (no "+", spaces or dashes).
   whatsapp: {

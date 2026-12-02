@@ -70,7 +70,7 @@ Rules for content:
 The home page has:
 
 - a sticky top bar: section links that highlight the section being read (a menu on phones and tablets), the light/dark toggle, and the name, which fades in once the big one scrolls away;
-- a header over a faint grid-and-glow background: "Hello there! I'm" + name, tagline and location; "View resume" and "Download" buttons; GitHub, LinkedIn, LeetCode, X, WhatsApp, Call and Email links; and "Why hire me? Ask your AI" with "Ask ChatGPT" / "Ask Claude" buttons;
+- a header over a faint grid-and-glow background: "Hello there! I'm" + name, tagline and location; a "View resume" button; GitHub, LinkedIn, LeetCode, X, WhatsApp, Call and Email links; and "Why hire me? Ask your AI" with "Ask ChatGPT" / "Ask Claude" buttons;
 - an Experience section (GrowMeOrganic and Wuri);
 - "What people I've worked with say": three real Slack messages, one from Rudra Gupta (co-founder, GrowMeOrganic) and two from Akshay Megharaj (co-founder, Wuri);
 - "Problems I've solved": two case studies (React Router dependent loaders, Wuri dashboard read caching), each with a diagram. The first is interactive;
@@ -122,8 +122,9 @@ These are in priority order. Tick an item off when it's done, and add new items 
   - Eight skills have no skillicons.dev icon and use local tiles in `public/skills/`: SQL, React Router, Recoil, REST APIs, Claude Code, Lottie, Celery and Stripe.
   - `metadata.description` in `layout.tsx` matches the current profile.
 - [x] **Link previews, Writing, Contact, scroll fade-in.** Done 2026-11-10; see "How things work".
-- [x] **Resume: view and download.**
-  - The PDF is `public/Charan_Mudiraj_Resume.pdf`, served by Vercel's CDN rather than S3. "View resume" opens it in the browser's built-in PDF viewer. "Download" uses the `download` attribute, which only works for same-origin files.
+- [x] **Resume: view.**
+  - The PDF is `public/Charan_Mudiraj_Resume.pdf`, served by Vercel's CDN rather than S3. "View resume" opens it in the browser's built-in PDF viewer.
+  - On 2026-12-03 Charan removed the separate "Download" button, since the PDF viewer has its own. He considered moving the file to a Google Drive link and kept it here instead: a same-origin PDF opens faster, and AI assistants reading `/llms.txt` can fetch it, which they often can't do with a Drive preview page.
   - Replace the PDF whenever the resume changes, keeping the same file name, and don't edit its contents here.
 - [x] **WhatsApp link.**
   - A `wa.me` link in the header, with the pre-filled message "Hi Charan, I came across your portfolio and would like to connect." Both the number and the message are in `profile.whatsapp`.

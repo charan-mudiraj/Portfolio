@@ -1,6 +1,5 @@
 "use client";
 import {
-  Download,
   FileText,
   Github,
   Linkedin,
@@ -96,28 +95,18 @@ export function Hero() {
       </p>
 
       <div className="mt-8 flex flex-col items-center gap-4">
+        {/* Opens the PDF in the browser's built-in viewer, which has its own
+            download button (so there's no separate Download one). */}
         {profile.resume && (
-          <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
-            {/* Opens the PDF in the browser's built-in viewer */}
-            <a
-              href={profile.resume.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={solidPill}
-            >
-              <FileText aria-hidden className="h-4 w-4" />
-              View resume
-            </a>
-            {/* `download` only works for same-origin files like public/ */}
-            <a
-              href={profile.resume.href}
-              download={profile.resume.fileName}
-              className={outlinePill}
-            >
-              <Download aria-hidden className="h-4 w-4" />
-              Download
-            </a>
-          </div>
+          <a
+            href={profile.resume.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={solidPill}
+          >
+            <FileText aria-hidden className="h-4 w-4" />
+            View resume
+          </a>
         )}
 
         {/* Phones: one row of icons. Tablets: the labelled pills (~790px for
