@@ -14,14 +14,19 @@ Experience. The dates match the offer and experience letters, so use them exactl
   - Full Stack Engineer, full-time, Sep 2025 – present. Has also worked on the Django backend since Jan 2026.
     - The offer letter says "Frontend Developer" (the resume did too until 2026-11-25). On 2026-11-11 Charan chose to show "Full Stack Engineer" on the site, after being told that background checks compare titles against the letters and that the linked resume says otherwise. Don't change it back without asking him.
   - Frontend Developer Intern, Sep 2024 – Aug 2025.
-  - Tech used (Charan, 2026-11-11): React, React Router, Astro.js, Lottie, Django, Celery, REST APIs, PostgreSQL, Stripe, Docker, AWS S3, Claude Code. No Python chip; Charan said Django is enough.
+  - Tech used (Charan, 2026-11-11): React, React Router, Astro.js, Lottie, Django, Celery, REST APIs, PostgreSQL, Stripe, Docker, AWS S3, Claude Code, plus SVG animations (2026-12-11). No Python chip; Charan said Django is enough.
   - Work done there:
     - Backend features in Django and PostgreSQL: reviewing UI designs, planning the architecture, writing DB migrations and REST APIs.
     - Led the project to build an internal tool that creates and maintains designs using Claude Code.
     - CSV upload and download that goes straight between the browser and S3, using presigned URLs.
-    - A script that generates CSV files from JSON data (added by Charan 2026-11-11; no further detail given yet).
+    - A script that generates CSV files from JSON data (added by Charan 2026-11-11 and mentioned again 2026-12-11; no further detail given yet).
     - Internal React tools for tracking revenue, subscriptions and users, built on the Django backend.
     - Pages, components and features for the main React app and the Astro.js marketing site.
+    - Lottie and SVG animations, which he worked with extensively (Charan, 2026-12-11):
+      - Recoloring selected elements live, while the animation is on the page, to match the light or dark theme, so one animation file carries both sets of colors.
+      - Frame control, such as jumping between frames.
+      - He started building an npm library to package all this logic but didn't finish it, so the site and resume say "started".
+    - Faster-loading animations (Charan, 2026-12-11): the animation files took a long time to download from the CDN, so each one is converted and compressed into a zip, sent as the zip and unzipped in the browser. While it downloads, the animation's first frame, extracted and served separately, fills the space so users don't see a blank area; the animation then plays from that frame.
     - A custom React Router `dataStrategy` that lets child loaders await their parent loader's promise ([blog post](https://code-with-charan.hashnode.dev/handling-dependent-loaders-in-react-router-accessing-parent-loaders-promise-in-a-child-loader)).
     - Interviewed React intern candidates and co-led the intern team.
 - **Wuri (Y Combinator W24)**
@@ -32,6 +37,7 @@ Experience. The dates match the offer and experience letters, so use them exactl
     - Built the IFF24 submission site (React, Firebase), which got 900+ submissions.
     - Built the first company website from Figma designs.
     - Built a Firestore admin dashboard.
+    - Reduced the GCP bill when the dashboard's Firestore reads passed the free tier: used Firestore's offline cache (IndexedDB) and re-fetched a day only when a Cloud Function trigger marked it updated. (Cache corrected by Charan 2026-12-11: it was Firestore's built-in offline persistence, not localStorage. Added 2026-12-06 from the resume; the Wuri case study tells the same story. Since 2026-12-11 the resume has a one-line version, to stay on one page.)
     - Wrote Firebase Cloud Functions and the Firebase-to-MongoDB migration.
 
 Skills:
@@ -43,6 +49,7 @@ These match the "Technical Skills" section of the resume (`public/Charan_Mudiraj
 - **Backend:** Django, REST APIs, FastAPI, Node.js, Express.js, Firebase Cloud Functions
 - **Databases:** PostgreSQL, MongoDB, Firebase Firestore
 - **Cloud & tools:** AWS (S3, EC2, CloudFront), Google Cloud Platform, Git, GitHub, Claude Code
+- **Added by Charan 2026-12-11, on the site and the resume:** SVG animations (Frontend), WebSockets and WebRTC (Backend). WebRTC is in the Chat App's stack. No project or company is tagged with WebSockets yet, so its chip shows "No projects to show".
 - **Used at GrowMeOrganic, not on the resume (Charan, 2026-11-11):** Lottie, Celery, Stripe, Docker.
 - **On the site but not on the resume (Charan asked to keep them):** Bootstrap, Material UI, Dart, Flutter, C, Adobe Photoshop.
 
@@ -74,7 +81,7 @@ The home page has:
 - an Experience section (GrowMeOrganic and Wuri);
 - "What people I've worked with say": three real Slack messages, one from Rudra Gupta (co-founder, GrowMeOrganic) and two from Akshay Megharaj (co-founder, Wuri);
 - "Problems I've solved": two case studies (React Router dependent loaders, Wuri dashboard read caching), each with a diagram. The first is interactive;
-- 36 skill icons (the resume's skills, plus Lottie, Celery and Stripe from GrowMeOrganic, plus the older ones), each of which filters the project grid;
+- 39 skill icons (the resume's skills, plus Lottie, Celery and Stripe from GrowMeOrganic, plus the older ones), each of which filters the project grid;
 - 11 project cards. The first 3 show, and a "View more" button reveals the rest;
 - "Writing": cards for the two Hashnode posts;
 - "Get in touch": email (with a copy button), WhatsApp, Call, LinkedIn and X;
@@ -119,7 +126,7 @@ These are in priority order. Tick an item off when it's done, and add new items 
 - [x] **Update skills.** Done 2026-11-10.
   - The skills row now has every skill on the resume, plus the older ones Charan kept.
   - Charan chose to keep a single clickable row. Skills no project uses (Django, PostgreSQL, Python and others) show "No projects to show" when clicked.
-  - Eight skills have no skillicons.dev icon and use local tiles in `public/skills/`: SQL, React Router, Recoil, REST APIs, Claude Code, Lottie, Celery and Stripe.
+  - Ten skills have no skillicons.dev icon and use local tiles in `public/skills/`: SQL, React Router, Recoil, REST APIs, Claude Code, Lottie, Celery, Stripe, and (since 2026-12-11) WebSockets and WebRTC. SVG animations uses skillicons.dev's `svg` icon.
   - `metadata.description` in `layout.tsx` matches the current profile.
 - [x] **Link previews, Writing, Contact, scroll fade-in.** Done 2026-11-10; see "How things work".
 - [x] **Resume: view.**
@@ -248,7 +255,7 @@ src/firestore.tsx               Firebase init; exports DB (and DBStorage, which 
 
 - Submissions live at `writers/{date}/iff24-submissions/{id}`, and each date doc has a `lastModifiedTimestamp`.
 - A Cloud Function trigger sets that timestamp to now whenever a submission in that date's collection is created or updated.
-- The dashboard caches each day's submissions in localStorage along with the timestamp it saw. On open it reads only the date docs, and re-fetches a day's submissions only if its timestamp is newer than the cached one.
+- The cache is Firestore's built-in offline persistence, which stores data in IndexedDB (Charan, 2026-12-11; the site and resume said localStorage until then, which was wrong). He found the feature while researching the problem and turned it on. On open it reads only the date docs, and re-fetches a day's submissions only if its timestamp is newer than the cached one.
 - `FirestoreCacheDiagram` in `CaseStudies.tsx` shows this using the real July 2024 dates. Which days are marked as changed is illustrative.
 
 **Case studies.**
@@ -298,7 +305,7 @@ src/firestore.tsx               Firebase init; exports DB (and DBStorage, which 
 - When no project matches, the empty state checks each company's `stack` in `experience`. If a company used every selected skill, it says so ("At GrowMeOrganic I've worked with AWS S3", using the chip's own title) and links to Experience.
 - Icons come from `skillIconSrc()` in `lib/utils.ts`: `https://skillicons.dev/icons?i=<code>`, or the skill's `src` if it has one.
 - skillicons.dev answers an unknown id with HTTP 200 and an empty 256-byte SVG, so check a new id's response size, not its status.
-- The tiles in `public/skills/` copy skillicons' style: a 256×256 rounded square, `rx=60`, fill `#242938`, with the glyph centred. React Router, Recoil, Claude, Celery and Stripe use Simple Icons logos (CC0, v13.21.0) in brand colours. SQL, REST APIs and Lottie use lucide's `database`, `braces` and `sparkles` glyphs in white; Simple Icons no longer has a LottieFiles logo.
+- The tiles in `public/skills/` copy skillicons' style: a 256×256 rounded square, `rx=60`, fill `#242938`, with the glyph centred. React Router, Recoil, Claude, Celery and Stripe use Simple Icons logos (CC0, v13.21.0) in brand colours. SQL, REST APIs and Lottie use lucide's `database`, `braces` and `sparkles` glyphs in white; Simple Icons no longer has a LottieFiles logo. WebRTC uses its Simple Icons logo in white, because the brand colour (#333333) doesn't show on the dark tile. WebSockets uses lucide's `arrow-left-right` in white; Simple Icons has no WebSocket logo.
 
 **Hidden: online status and visitor chat.** Neither is rendered, and nothing imports `Chat.tsx` or `firestore.tsx`. To bring them back:
 

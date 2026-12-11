@@ -184,7 +184,9 @@ async function userProfileLoader(args, parentsLoaded) {
     approach: [
       "Gave each day's document (the parent of that day's `iff24-submissions` collection) a `lastModifiedTimestamp` field.",
       "Wrote a Cloud Function trigger that sets it to the current time whenever a submission in that day's collection is created or updated.",
-      "The dashboard keeps each day's submissions in localStorage along with the timestamp it saw. On open it reads only the day documents, and fetches a day's submissions again only if its timestamp is newer than the cached one.",
+      // Charan, 2026-12-11: the cache is Firestore's built-in offline
+      // persistence (IndexedDB), not localStorage as this used to say.
+      "Turned on Firestore's built-in offline persistence, which keeps the submissions already read in the browser's IndexedDB. On open the dashboard reads only the day documents, and fetches a day's submissions from the server again only if its timestamp is newer than the one it last saw; the other days load from that cache.",
     ],
     result:
       "Unnecessary reads dropped significantly, and edits to older submissions still show up, so the dashboard never shows stale data.",
@@ -268,10 +270,18 @@ export const skillIconsKeywords: Record<string, Skill> = {
   recoil: { code: "recoil", title: "Recoil", src: "/skills/recoil.svg" },
   tailwindCss: { code: "tailwind", title: "Tailwind CSS" },
   lottie: { code: "lottie", title: "Lottie", src: "/skills/lottie.svg" },
+  // SVG animations, WebSockets and WebRTC: added by Charan 2026-12-11
+  svgAnimations: { code: "svg", title: "SVG animations" },
   // Backend
   django: { code: "django", title: "Django" },
   celery: { code: "celery", title: "Celery", src: "/skills/celery.svg" },
   restApis: { code: "rest", title: "REST APIs", src: "/skills/rest.svg" },
+  webSockets: {
+    code: "websockets",
+    title: "WebSockets",
+    src: "/skills/websockets.svg",
+  },
+  webRTC: { code: "webrtc", title: "WebRTC", src: "/skills/webrtc.svg" },
   fastApi: { code: "fastapi", title: "FastAPI" },
   nodeJS: { code: "nodejs", title: "Node.js" },
   expressJS: { code: "expressjs", title: "Express.js" },
@@ -340,6 +350,14 @@ export const experience: Experience[] = [
         text: "Pages, components and features for the main React app and the Astro.js marketing site.",
       },
       {
+        // Lottie work, from Charan's description (2026-12-11). The npm library
+        // was started, not finished: keep "started".
+        text: "Worked extensively with Lottie and SVG animations: recoloring selected elements live to match the light or dark theme, so one animation file serves both, and controlling playback down to jumping between frames. Started turning this logic into a reusable npm library.",
+      },
+      {
+        text: "Faster-loading animations: each animation file is compressed into a zip that the browser downloads and unzips. Meanwhile its first frame, served separately, fills the space, so users never see a blank area and playback starts from that frame.",
+      },
+      {
         text: "A custom React Router dataStrategy that lets child loaders await their parent loader's promise",
         link: {
           label: "blog post",
@@ -351,12 +369,14 @@ export const experience: Experience[] = [
       },
     ],
     // From the highlights above, plus Lottie, Celery, Stripe and Docker
-    // (Charan, 2026-11-11). Python left out at Charan's request.
+    // (Charan, 2026-11-11). Python left out at Charan's request. SVG
+    // animations from the Lottie highlights (2026-12-11).
     stack: [
       skillIconsKeywords.reactJS,
       skillIconsKeywords.reactRouter,
       skillIconsKeywords.astro,
       skillIconsKeywords.lottie,
+      skillIconsKeywords.svgAnimations,
       skillIconsKeywords.django,
       skillIconsKeywords.celery,
       skillIconsKeywords.restApis,
@@ -383,6 +403,12 @@ export const experience: Experience[] = [
       },
       { text: "Built the first company website from Figma designs." },
       { text: "Built a Firestore admin dashboard." },
+      {
+        // Resume wording (added by Charan 2026-12-06; cache corrected from
+        // localStorage to IndexedDB 2026-12-11). The "Problems I've solved"
+        // case study tells the same story in detail.
+        text: "Reduced the GCP bill when the dashboard's Firestore reads passed the free tier: used Firestore's offline cache (IndexedDB) and re-fetched a day only when a Cloud Function trigger marked it updated.",
+      },
       {
         text: "Wrote Firebase Cloud Functions and the Firebase-to-MongoDB migration.",
       },
@@ -418,6 +444,8 @@ export const projects: Project[] = [
       skillIconsKeywords.typescript,
       skillIconsKeywords.firebase,
       skillIconsKeywords.tailwindCss,
+      // Audio/video calls (see `about`; the resume lists it too)
+      skillIconsKeywords.webRTC,
     ],
   },
   {

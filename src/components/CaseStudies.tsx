@@ -247,7 +247,7 @@ function FirestoreCacheDiagram() {
         Without the cache, every day&apos;s submissions are read again each
         time. With it, the 16th had an edited submission and the 23rd got new
         ones, so only those two days are fetched; the rest come from
-        localStorage.
+        Firestore&apos;s offline cache in IndexedDB.
       </p>
       <p className={`mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] ${mutedText}`}>
         <span className="inline-flex items-center gap-1.5">
@@ -256,7 +256,7 @@ function FirestoreCacheDiagram() {
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-3 w-3 rounded-sm border border-dashed border-zinc-400 dark:border-zinc-600" />
-          read from localStorage
+          read from the offline cache
         </span>
         <span>Illustration, not measured numbers.</span>
       </p>
